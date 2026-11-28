@@ -3,3 +3,4 @@ uvicorn
 pydantic
 jwt
 pwdlib[argon2]
+python-multipart
