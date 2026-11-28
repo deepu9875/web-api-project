@@ -7,7 +7,7 @@ from pwdlib import PasswordHash
 from pydantic import BaseModel
 
 # Configuration (Move SECRET_KEY to an .env file in production)
-SECRET_KEY = "your-super-secret-key-change-this"
+SECRET_KEY = "3323d192-ee51-4ac0-8374-8e338968d1b3"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
