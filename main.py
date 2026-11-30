@@ -1,3 +1,4 @@
+
 from datetime import datetime, timedelta, timezone
 from typing import Annotated
 import jwt
@@ -6,7 +7,7 @@ from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from pwdlib import PasswordHash
 from pydantic import BaseModel
 
-# Configuration (Move SECRET_KEY to an .env file in production)
+# Configuration
 SECRET_KEY = "3323d192-ee51-4ac0-8374-8e338968d1b3"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
@@ -15,12 +16,17 @@ app = FastAPI()
 password_hash = PasswordHash.recommended()
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 
-# Mock Database (Replace with SQLAlchemy / PostgreSQL / SQLite in production)
+# Mock Database (Based on TiDB customers table)
 fake_users_db = {
-    "johndoe": {
-        "username": "johndoe",
-        "email": "johndoe@example.com",
-        "hashed_password": password_hash.hash("secret123"),
+    "asha@example.com": {
+        "username": "asha@example.com",
+        "email": "asha@example.com",
+        "hashed_password": password_hash.hash("asha123"),
+    },
+    "ravi@example.com": {
+        "username": "ravi@example.com",
+        "email": "ravi@example.com",
+        "hashed_password": password_hash.hash("ravi123"),
     }
 }
 
@@ -65,7 +71,7 @@ async def login(form_data: Annotated[OAuth2PasswordRequestForm, Depends()]):
             detail="Incorrect username or password",
             headers={"WWW-Authenticate": "Bearer"},
         )
-    
+
     access_token = create_access_token(
         data={"sub": user_dict["username"]},
         expires_delta=timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES),
