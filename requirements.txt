@@ -1,6 +1,4 @@
-FastAPI
-uvicorn
-pydantic
-jwt
-pwdlib[argon2]
-python-multipart
+fastapi
+uvicorn[standard]
+sqlalchemy
+pymysql
